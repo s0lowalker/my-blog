@@ -6,7 +6,7 @@
 {{ end }}
 
 {{ define "shell" }}
-{{- $h := hugo.Data.home -}}
+{{- $h := .Site.Data.home -}}
 {{- $docPages := where .Site.RegularPages "Section" "docs" -}}
 <main class="home-stage" id="homeStage">
 
@@ -182,7 +182,7 @@
         </div>
 
         <!-- Right: Click-to-Roll LOL Keystone Rune Dial -->
-        {{- $runeTrees := hugo.Data.runes -}}
+        {{- $runeTrees := .Site.Data.runes -}}
         {{- $defaultTree := index $runeTrees 0 -}}
         {{- $defaultRune := index $defaultTree.keystones 1 -}}
         {{- $flatRunes := slice -}}

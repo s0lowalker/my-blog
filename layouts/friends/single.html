@@ -4,7 +4,7 @@
 {{ end }}
 
 {{ define "main" }}
-{{- $friends := hugo.Data.friends -}}
+{{- $friends := .Site.Data.friends -}}
 {{- $total := len $friends -}}
 {{- $first := index $friends 0 -}}
 
