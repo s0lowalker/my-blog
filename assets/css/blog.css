@@ -1,0 +1,420 @@
+/* ==========================================================================
+   BLOG ARCHIVE PAGE — Runeterra Scroll / Numbered Tracklist + Tree View
+   ========================================================================== */
+
+.blog-page {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 5svh, 3.6rem) var(--gutter) 4.5rem;
+}
+
+.blog-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 1.6rem;
+}
+
+.blog-heading-group {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.blog-title {
+  font-size: clamp(3rem, 7vw, 5.2rem);
+}
+
+.blog-blade-ornament {
+  width: clamp(4.8rem, 11vw, 8.2rem);
+  height: auto;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* Minimalist Underline Search Input (with / shortcut badge) */
+.blog-search-wrap {
+  position: relative;
+  width: min(23rem, 100%);
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid var(--rule-strong);
+  padding-bottom: 0.35rem;
+  transition: border-color var(--snap);
+}
+
+.blog-search-wrap:focus-within {
+  border-color: var(--gold);
+}
+
+.blog-search-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--muted);
+  margin-right: 0.55rem;
+  flex-shrink: 0;
+}
+
+.blog-search-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 0.96rem;
+  color: var(--ink);
+  padding: 0.25rem 0;
+}
+
+.blog-search-input::placeholder {
+  color: var(--muted);
+}
+
+.blog-search-kbd {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0.1rem 0.42rem;
+  border: 1px solid var(--rule-strong);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.blog-search-clear {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85rem;
+  display: none;
+}
+
+.blog-search-clear.is-visible {
+  display: inline-block;
+}
+
+/* Category String Selector (Horizontal Draggable / Wheel-Scrollable Bar) */
+.cat-strings-shell {
+  position: relative;
+  margin: 0.4rem 0 1.4rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 9px,
+      color-mix(in srgb, var(--gold) 14%, transparent) 9px,
+      color-mix(in srgb, var(--gold) 14%, transparent) 10px
+    );
+}
+
+.cat-strings-track {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  cursor: grab;
+  padding: 0.25rem 1.5rem 0.35rem 0.15rem;
+  user-select: none;
+  mask-image: linear-gradient(to right, #000 0%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 94%, transparent 100%);
+}
+
+.cat-strings-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-strings-track.is-dragging {
+  cursor: grabbing;
+}
+
+.cat-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  background: var(--paper-elevated);
+  border: 1.5px solid var(--rule-strong);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transform: skew(-10deg);
+  transition: background-color var(--snap), border-color var(--snap), color var(--snap), box-shadow var(--snap), transform var(--snap);
+}
+
+.cat-chip > span {
+  transform: skew(10deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cat-chip-idx {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.cat-chip-count {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.cat-chip:hover {
+  border-color: var(--gold);
+  transform: skew(-10deg) translateY(-1px);
+}
+
+.cat-chip.is-active {
+  background: var(--badge-bg);
+  color: #f8f5ec;
+  border-color: var(--gold);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+.cat-chip.is-active .cat-chip-idx {
+  color: var(--badge-fg);
+}
+
+.cat-chip.is-active .cat-chip-count {
+  color: rgba(248, 245, 236, 0.72);
+}
+
+/* Meta & View Mode Toolbar */
+.blog-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.blog-status-strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.view-switch {
+  display: inline-flex;
+  border: 1px solid var(--rule-strong);
+  transform: skew(-10deg);
+  overflow: hidden;
+}
+
+.view-switch-btn {
+  background: transparent;
+  border: 0;
+  padding: 0.28rem 0.78rem;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+  transition: background-color var(--snap), color var(--snap);
+}
+
+.view-switch-btn > span {
+  display: inline-block;
+  transform: skew(10deg);
+}
+
+.view-switch-btn.is-active {
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+}
+
+/* Numbered Tracklist (Qmoyue Signature Archive List) */
+.post-tracklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.post-row {
+  border-bottom: 1px solid var(--rule);
+}
+
+.post-row[hidden] {
+  display: none;
+}
+
+.post-link {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 0.65rem 1.15rem;
+  padding: 0.92rem 0.75rem;
+  transition: background-color var(--snap), padding-left var(--snap);
+}
+
+.post-link:hover,
+.post-link.is-kbd-focus {
+  background: var(--gold-wash);
+  padding-left: 1.15rem;
+}
+
+.post-link.is-kbd-focus {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.post-num {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  transform: skew(-10deg);
+  letter-spacing: 0.02em;
+}
+
+.post-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.post-link:hover .post-title {
+  color: var(--accent-text);
+}
+
+.post-cat-badge {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.post-date {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.blog-empty {
+  padding: 3.2rem 1rem;
+  text-align: center;
+  font-family: var(--mono);
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Knowledge Tree View (Preserving User's Multi-Level Docs Tree) */
+.docs-tree-panel {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+
+.docs-tree-panel[hidden] {
+  display: none;
+}
+
+.tree-ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+.tree-ul .tree-ul {
+  padding-left: 1.25rem;
+  border-left: 1px dashed var(--rule-strong);
+  margin-left: 0.45rem;
+}
+
+.tree-folder {
+  margin: 0.35rem 0;
+}
+
+.tree-folder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.4rem;
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tree-folder-btn:hover {
+  color: var(--accent-text);
+}
+
+.tree-chevron {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--gold);
+  transition: transform var(--snap);
+}
+
+.tree-folder.is-collapsed > .tree-folder-btn .tree-chevron {
+  transform: rotate(-90deg);
+}
+
+.tree-folder.is-collapsed > .tree-children {
+  display: none;
+}
+
+.tree-leaf {
+  margin: 0.18rem 0;
+}
+
+.tree-leaf-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.32rem 0.5rem;
+  font-size: 0.92rem;
+  transition: background-color var(--snap), color var(--snap);
+}
+
+.tree-leaf-link:hover {
+  background: var(--gold-wash);
+  color: var(--accent-text);
+}
+
+.tree-dots {
+  flex: 1;
+  border-bottom: 1px dashed var(--rule);
+  min-width: 1.2rem;
+}
+
+.tree-date {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .post-link {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.25rem 0.7rem;
+  }
+  .post-cat-badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .post-date {
+    grid-column: 2;
+    font-size: 0.74rem;
+  }
+}

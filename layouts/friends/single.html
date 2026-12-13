@@ -1,24 +1,147 @@
-{{ define "main" }}
-  <article class="markdown book-article">
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
+{{ define "head_extra" }}
+  {{ $friendsCss := resources.Get "css/friends.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $friendsCss.RelPermalink }}" />
+{{ end }}
 
-    <div class="friends-grid">
-      {{ range .Site.Data.friends }}
-        <a href="{{ .url }}" target="_blank" rel="noopener" class="friend-card">
-          {{ if .avatar }}
-            <img src="{{ .avatar }}" alt="{{ .name }}" class="friend-avatar" />
-          {{ else }}
-            <div class="friend-avatar friend-avatar-placeholder">{{ substr .name 0 1 }}</div>
-          {{ end }}
-          <div class="friend-info">
-            <span class="friend-name">{{ .name }}</span>
-            {{ if .desc }}
-              <span class="friend-desc">{{ .desc }}</span>
-            {{ end }}
-          </div>
-        </a>
-      {{ end }}
+{{ define "main" }}
+{{- $friends := hugo.Data.friends -}}
+{{- $total := len $friends -}}
+{{- $first := index $friends 0 -}}
+
+<section class="friends-page">
+  <div class="friends-top">
+    <div>
+      <div class="eyebrow">
+        <span>HEXGATE PORTAL // SUMMONER ALLIES</span>
+        <svg class="eyebrow-crest" viewBox="0 0 64 14" fill="none" aria-hidden="true">
+          <line x1="0" y1="7" x2="23" y2="7" stroke="var(--gold)" stroke-width="1.4" />
+          <polygon points="32,1 39,7 32,13 25,7" fill="var(--accent)" stroke="var(--gold)" stroke-width="1.2" />
+          <line x1="41" y1="7" x2="64" y2="7" stroke="var(--gold)" stroke-width="1.4" />
+        </svg>
+      </div>
+      <h1 class="section-title friends-title" aria-label="FRIENDS">
+        FRIENDS<span class="friends-title-crystal" aria-hidden="true"></span>
+      </h1>
     </div>
-  </article>
+
+    <!-- Hextech Gate Index Controls (replaces music |< >| transport) -->
+    <div class="portal-transport" aria-label="切换召唤师好友">
+      <button type="button" class="transport-btn" id="portalPrevBtn" aria-label="上一位好友"><span>⟨ PREV</span></button>
+      <span class="transport-counter" id="portalCounter">01 / {{ printf "%02d" $total }}</span>
+      <button type="button" class="transport-btn" id="portalNextBtn" aria-label="下一位好友"><span>NEXT ⟩</span></button>
+    </div>
+  </div>
+
+  <!-- Main Hextech Hexgate Portal + Curved 5-Slot Friend Wheel -->
+  <div class="portal-stage">
+    <!-- Left: Pure Hextech Hexgate Portal Compass (no vinyl, no tonearm) -->
+    <div class="portal-disc-wrap" id="portalDiscWrap">
+      <div class="portal-halftone halftone-dots" aria-hidden="true"></div>
+      <svg class="portal-svg" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="hexgateCoreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#0ac8b9" stop-opacity="0.42" />
+            <stop offset="52%" stop-color="#0b5ed7" stop-opacity="0.16" />
+            <stop offset="78%" stop-color="var(--gold)" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="transparent" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Ambient Hexgate Energy Aura -->
+        <circle cx="200" cy="200" r="194" fill="url(#hexgateCoreGlow)" />
+
+        <!-- Outer Counter-Rotating Piltover Astrolabe Ring -->
+        <g class="hexgate-outer-ring" stroke="var(--gold)" fill="none">
+          <circle cx="200" cy="200" r="176" stroke-width="2" stroke-dasharray="30 10 6 10" />
+          <circle cx="200" cy="200" r="160" stroke-width="1" opacity="0.5" stroke-dasharray="4 8" />
+          <!-- 8 Octagonal Gold & Cyan Nodes -->
+          <polygon points="200,16 208,28 200,38 192,28" fill="var(--gold-bright)" stroke="none" />
+          <polygon points="200,384 208,372 200,362 192,372" fill="var(--gold-bright)" stroke="none" />
+          <polygon points="16,200 28,192 38,200 28,208" fill="#0ac8b9" stroke="none" />
+          <polygon points="384,200 372,192 362,200 372,208" fill="#0ac8b9" stroke="none" />
+          <path d="M 74 74 L 90 90 M 326 74 L 310 90 M 74 326 L 90 310 M 326 326 L 310 310" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <!-- Mid Rotating Hextech Hexagon Energy Frame -->
+        <g class="hexgate-hex-ring" fill="none">
+          <polygon points="200,56 325,128 325,272 200,344 75,272 75,128" stroke="#0ac8b9" stroke-width="1.8" opacity="0.72" />
+          <polygon points="200,72 311,136 311,264 200,328 89,264 89,136" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="14 8" opacity="0.75" />
+        </g>
+
+        <!-- Dynamic Targeting Pointer Ring (rotates to lock each friend) -->
+        <g class="hexgate-pointer" id="hexgatePointer">
+          <circle cx="200" cy="200" r="126" fill="none" stroke="rgba(10, 200, 185, 0.35)" stroke-width="1.4" stroke-dasharray="18 12" />
+          <!-- Top Locking Spear Pointer -->
+          <polygon points="200,44 210,64 200,58 190,64" fill="#0ac8b9" />
+          <polygon points="200,356 206,342 200,346 194,342" fill="var(--gold)" />
+        </g>
+
+        <!-- Inner Portal Energy Ring -->
+        <circle cx="200" cy="200" r="102" fill="#071222" fill-opacity="0.86" stroke="var(--gold)" stroke-width="2.2" />
+        <circle cx="200" cy="200" r="94" fill="none" stroke="#0ac8b9" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.65" />
+      </svg>
+
+      <!-- Active Friend Avatar Center Medallion -->
+      <div class="portal-center-avatar" id="portalCenterAvatar">
+        {{ if $first.avatar }}
+          <img id="portalAvatarImg" src="{{ $first.avatar }}" alt="{{ $first.name }}" />
+          <span class="portal-avatar-fallback" id="portalAvatarFallback" hidden>{{ substr $first.name 0 1 }}</span>
+        {{ else }}
+          <img id="portalAvatarImg" src="" alt="" hidden />
+          <span class="portal-avatar-fallback" id="portalAvatarFallback">{{ substr $first.name 0 1 }}</span>
+        {{ end }}
+      </div>
+    </div>
+
+    <!-- Right: Curved 5-Slot Interactive Friend Wheel -->
+    <div class="portal-wheel-col">
+      <div class="portal-wheel" id="portalWheel" role="listbox" aria-label="好友传送列表">
+        {{ range $i, $f := $friends }}
+          {{- $host := replace (replace $f.url "https://" "") "http://" "" -}}
+          {{- $host = strings.TrimSuffix "/" $host -}}
+          <a
+            class="wheel-slot{{ if eq $i 0 }} is-active{{ end }}"
+            href="{{ $f.url }}"
+            target="_blank"
+            rel="noopener"
+            data-friend-idx="{{ $i }}"
+            data-friend-name="{{ $f.name }}"
+            data-friend-url="{{ $f.url }}"
+            data-friend-avatar="{{ $f.avatar | default "" }}"
+            data-friend-desc="{{ $f.desc | default "Summoner Ally" }}"
+            data-friend-host="{{ $host }}">
+            <span class="wheel-slot-left">
+              <span class="wheel-slot-num">{{ printf "%02d" (add $i 1) }}</span>
+              <span class="wheel-slot-name">{{ $f.name }}</span>
+              <span class="wheel-slot-host">{{ $host }}</span>
+            </span>
+            <span class="wheel-hex-sigil" aria-hidden="true"{{ if ne $i 0 }} hidden{{ end }}>
+              <i class="sigil-diamond"></i>
+              <span class="sigil-label">LINKED</span>
+            </span>
+          </a>
+        {{ end }}
+      </div>
+
+      <!-- Active Friend Motto & Direct Visit CTA -->
+      <div class="portal-detail">
+        <span class="portal-motto" id="portalMotto">{{ $first.desc }}</span>
+        <a class="portal-visit-btn" id="portalVisitBtn" href="{{ $first.url }}" target="_blank" rel="noopener">
+          <span>TELEPORT 传送 →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exchange Link Instructions from content/friends.md -->
+  <div class="friends-exchange">
+    <div>{{ .Content }}</div>
+    <span class="friends-hint">// 滚轮 / 拖拽 / 方向键锁定海克斯坐标 · 点击高亮项开启传送</span>
+  </div>
+</section>
+{{ end }}
+
+{{ define "scripts_extra" }}
+  {{ $friendsJs := resources.Get "js/friends.js" | minify | fingerprint }}
+  <script src="{{ $friendsJs.RelPermalink }}" defer></script>
 {{ end }}

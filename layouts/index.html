@@ -1,40 +1,532 @@
-{{ define "main" }}
-<article class="markdown book-article">
-  <h1>文档</h1>
-  <div class="homepage-tree">
-    {{ $bookSection := default "docs" .Site.Params.BookSection }}
-    {{ with .Site.GetPage $bookSection }}
-      {{ template "home-tree" (dict "Section" . "CurrentPage" $) }}
-    {{ end }}
-  </div>
-</article>
+{{ define "body_class" }}is-home{{ end }}
+
+{{ define "head_extra" }}
+  {{ $homeCss := resources.Get "css/home.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $homeCss.RelPermalink }}" />
 {{ end }}
 
-{{ define "home-tree" }}
-  <ul class="home-tree-list">
-    {{/* 子目录：保持原有层级与顺序（按 weight） */}}
-    {{ range (where .Section.Sections "Params.bookHidden" "ne" true) }}
-      <li class="home-tree-section">
-        <span class="home-tree-toggle expanded"></span>
-        <span class="home-section-label">{{ .Title }}</span>
-        <div class="home-tree-children">
-          {{ template "home-tree" (dict "Section" . "CurrentPage" $.CurrentPage) }}
-        </div>
-      </li>
-    {{ end }}
+{{ define "shell" }}
+{{- $h := hugo.Data.home -}}
+{{- $docPages := where .Site.RegularPages "Section" "docs" -}}
+<main class="home-stage" id="homeStage">
 
-    {{/* 文章：按日期倒序排列，新文章排在旧文章上面 */}}
-    {{ range sort (where .Section.RegularPages "Params.bookHidden" "ne" true) "Date" "desc" }}
-      {{ if .Content }}
-        <li class="home-tree-article">
-          <div class="home-tree-item">
-            <span class="home-tree-spacer"></span>
-            <a href="{{ .RelPermalink }}" class="home-article-link" data-summary="{{ .Summary | plainify }}">{{ .Title }}</a>
-            <span class="home-tree-line"></span>
-            <span class="home-tree-date">{{ .Date.Format "2006-01-02" }}</span>
+  <!-- ======================================================================
+       01 SUMMONER — Hero + Hextech Mastery Ring + Rift Tactical Geometry
+       ====================================================================== -->
+  <section class="home-track track-intro" id="summoner" data-track-index="0" data-track-num="01">
+    <span class="track-ghost-num" aria-hidden="true">01</span>
+
+    <!-- Pure LOL Hextech Tactical Rift Geometry & Diagonal Blade Glints (no guitar strings) -->
+    <svg class="intro-rift-svg" id="introRiftSvg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="bladeSlashGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="var(--gold)" stop-opacity="0" />
+          <stop offset="48%" stop-color="var(--accent)" stop-opacity="0.55" />
+          <stop offset="56%" stop-color="var(--gold)" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="var(--gold)" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <!-- Subtle Runeterra Astrolabe Arcs -->
+      <g class="rift-parallax-slow" id="riftLayerSlow" fill="none" stroke="var(--gold)" opacity="0.22">
+        <circle cx="1180" cy="180" r="290" stroke-width="1" stroke-dasharray="16 12" />
+        <circle cx="1180" cy="180" r="220" stroke-width="1" opacity="0.7" />
+        <polygon points="1180,32 1190,48 1180,60 1170,48" fill="var(--gold)" stroke="none" />
+        <circle cx="240" cy="640" r="240" stroke-width="1" stroke-dasharray="6 10" />
+      </g>
+      <!-- Diagonal Hextech Blade Trajectories -->
+      <g class="rift-parallax-fast" id="riftLayerFast" fill="none">
+        <line x1="80" y1="730" x2="1380" y2="80" stroke="url(#bladeSlashGrad)" stroke-width="2" />
+        <line x1="220" y1="760" x2="1440" y2="190" stroke="url(#bladeSlashGrad)" stroke-width="1.2" opacity="0.7" />
+        <polygon points="940,292 949,301 940,310 931,301" fill="var(--accent)" opacity="0.65" />
+        <polygon points="560,486 567,493 560,500 553,493" fill="var(--gold)" opacity="0.75" />
+        <polygon points="1220,152 1226,158 1220,164 1214,158" fill="var(--gold)" opacity="0.55" />
+      </g>
+    </svg>
+
+    <div class="home-track-inner">
+      <div class="intro-grid">
+        <!-- Left: Circular Avatar inside Hextech Mastery Ring -->
+        <div class="summoner-emblem" id="summonerEmblem" title="点击充能海克斯核心">
+          <div class="summoner-halftone halftone-dots" aria-hidden="true"></div>
+
+          <svg class="summoner-ring-svg" viewBox="0 0 320 320" aria-hidden="true">
+            <g class="summoner-ring-outer" stroke="var(--gold)" fill="none">
+              <circle cx="160" cy="160" r="144" stroke-width="1.4" stroke-dasharray="18 10 4 10" opacity="0.72" />
+              <circle cx="160" cy="160" r="134" stroke-width="1" stroke-dasharray="3 9" opacity="0.55" />
+              <polygon points="160,6 168,20 160,28 152,20" fill="var(--gold)" stroke="none" />
+              <polygon points="160,314 168,300 160,292 152,300" fill="var(--accent)" stroke="none" />
+              <polygon points="6,160 20,152 28,160 20,168" fill="var(--gold)" stroke="none" />
+              <polygon points="314,160 300,152 292,160 300,168" fill="var(--accent)" stroke="none" />
+            </g>
+            <g class="summoner-ring-inner" stroke="var(--accent)" fill="none">
+              <circle cx="160" cy="160" r="122" stroke-width="1.2" stroke-dasharray="48 22" opacity="0.55" />
+              <path d="M 48 48 L 62 62 M 272 48 L 258 62 M 48 272 L 62 258 M 272 272 L 258 258" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+          </svg>
+
+          <div class="summoner-avatar-wrap">
+            <img class="summoner-avatar" src="{{ .Site.Params.avatar | relURL }}" alt="{{ .Site.Title }} 头像" width="260" height="260" />
           </div>
-        </li>
-      {{ end }}
-    {{ end }}
-  </ul>
+
+          <span class="summoner-rank-tag">{{ $h.intro.rankBadge }}</span>
+        </div>
+
+        <!-- Right: Skewed Wordmark + LOL Hextech HUD Status Strip + Motto -->
+        <div class="intro-copy">
+          <div class="eyebrow">
+            <span>01 SUMMONER</span>
+            <svg class="eyebrow-crest" viewBox="0 0 64 14" fill="none" aria-hidden="true">
+              <line x1="0" y1="7" x2="23" y2="7" stroke="var(--gold)" stroke-width="1.4" />
+              <polygon points="32,1 39,7 32,13 25,7" fill="var(--accent)" stroke="var(--gold)" stroke-width="1.2" />
+              <line x1="41" y1="7" x2="64" y2="7" stroke="var(--gold)" stroke-width="1.4" />
+            </svg>
+            <span>{{ $h.intro.subTag }}</span>
+          </div>
+
+          <div class="intro-wordmark-wrap">
+            <h1 class="intro-wordmark">SOLO<span class="wm-accent">WALKER</span></h1>
+
+            <!-- Pure LOL Summoner HUD Resource Strip (replaces equalizer bars) -->
+            <div class="summoner-hud-strip" id="summonerHudStrip" aria-label="召唤师海克斯状态条">
+              <div class="hud-bars">
+                <div class="hud-bar-track is-hp">
+                  <div class="hud-bar-fill" id="hudHpFill"></div>
+                </div>
+                <div class="hud-bar-track is-mana">
+                  <div class="hud-bar-fill" id="hudManaFill"></div>
+                </div>
+              </div>
+              <div class="hud-chips">
+                <span class="hud-chip">{{ $h.intro.summonerLevel }}</span>
+                <span class="hud-chip is-role">{{ $h.intro.roleTag }}</span>
+                <span class="hud-chip is-ready" id="hudChargeStatus">HEXTECH READY</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="intro-motto">
+            {{ $h.intro.mottoLine1 }}
+            <span class="intro-motto-sub">{{ $h.intro.mottoLine2 }}</span>
+          </p>
+
+          <div class="intro-cta-row">
+            <a class="lol-btn" href="{{ "/blog/" | relURL }}">
+              <span>ENTER ARCHIVE · {{ len $docPages }} 篇</span>
+            </a>
+            <a class="lol-btn is-ghost" href="#runes">
+              <span>RUNE PAGE ↓</span>
+            </a>
+          </div>
+          <span class="intro-strum-hint">// CLICK EMBLEM TO OVERCHARGE HEXTECH CORE · SCROLL TO ENTER RIFT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       02 RUNES — About Me / Interactive LOL Rune Page & Skill Bar (P Q W E R)
+       ====================================================================== -->
+  <section class="home-track track-verse" id="runes" data-track-index="1" data-track-num="02">
+    <span class="track-ghost-num" aria-hidden="true">02</span>
+    <div class="home-track-inner">
+      <div class="verse-grid">
+        <div>
+          <div class="verse-header">
+            <div class="eyebrow">
+              <span>{{ $h.runes.eyebrow }}</span>
+              <svg class="eyebrow-crest" viewBox="0 0 64 14" fill="none" aria-hidden="true">
+                <line x1="0" y1="7" x2="23" y2="7" stroke="var(--gold)" stroke-width="1.4" />
+                <polygon points="32,1 39,7 32,13 25,7" fill="var(--accent)" stroke="var(--gold)" stroke-width="1.2" />
+                <line x1="41" y1="7" x2="64" y2="7" stroke="var(--gold)" stroke-width="1.4" />
+              </svg>
+            </div>
+            <h2 class="section-title verse-title">{{ $h.runes.title }}</h2>
+            <p class="verse-quote">
+              “{{ $h.runes.quoteEn }}”<br />
+              {{ $h.runes.quoteSub }}
+            </p>
+          </div>
+
+          <ul class="skill-list" id="skillList" role="tablist" aria-label="召唤师技能与方向">
+            {{ range $i, $s := $h.runes.skills }}
+            <li class="skill-item" role="presentation">
+              <button
+                type="button"
+                class="skill-btn{{ if eq $i 0 }} is-active{{ end }}"
+                role="tab"
+                aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+                style="--skill-accent: {{ $s.accent }};"
+                data-skill-idx="{{ $i }}"
+                data-skill-key="{{ $s.key }}"
+                data-skill-code="{{ $s.code }}"
+                data-skill-rune="{{ $s.runeName }}"
+                data-skill-accent="{{ $s.accent }}"
+                data-skill-line="{{ $s.line }}">
+                <span class="skill-key"><span>{{ $s.key }}</span></span>
+                <span class="skill-main">
+                  <span class="skill-name">{{ $s.label }}</span>
+                  <span class="skill-rune">{{ $s.runeName }}</span>
+                </span>
+                <span class="skill-action">{{ $s.action }}</span>
+              </button>
+            </li>
+            {{ end }}
+          </ul>
+
+          {{ with index $h.runes.skills 0 }}
+          <div class="skill-note" id="skillNote" style="--active-skill-accent: {{ .accent }};">
+            <span class="skill-note-code" id="skillNoteCode">[{{ .code }}]</span>
+            <span id="skillNoteText">{{ .line }}</span>
+          </div>
+          {{ end }}
+        </div>
+
+        <!-- Right: Click-to-Roll LOL Keystone Rune Dial -->
+        {{- $runeTrees := hugo.Data.runes -}}
+        {{- $defaultTree := index $runeTrees 0 -}}
+        {{- $defaultRune := index $defaultTree.keystones 1 -}}
+        {{- $flatRunes := slice -}}
+        {{- range $t := $runeTrees -}}
+          {{- range $r := $t.keystones -}}
+            {{- $flatRunes = $flatRunes | append (dict "key" $r.key "name" $r.name "icon" ($r.icon | relURL) "tree" $t.name "color" $t.color) -}}
+          {{- end -}}
+        {{- end -}}
+        <div class="rune-dial-stage" id="runeStage" style="--rune-color: {{ $defaultTree.color }};">
+          <div class="rune-dial-card">
+            <svg class="rune-dial-svg" viewBox="0 0 400 400" aria-hidden="true">
+              <defs>
+                <radialGradient id="runeCoreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="var(--rune-color)" stop-opacity="0.34" />
+                  <stop offset="70%" stop-color="var(--gold)" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="transparent" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="200" cy="200" r="185" fill="url(#runeCoreGlow)" />
+
+              <g class="rune-outer-ring" id="runeOuterRing" stroke="var(--rune-color)" fill="none">
+                <circle cx="200" cy="200" r="172" stroke-width="2.2" stroke-dasharray="28 10 6 10" />
+                <circle cx="200" cy="200" r="154" stroke-width="1" opacity="0.55" />
+                <polygon points="200,20 208,34 200,44 192,34" fill="var(--rune-color)" stroke="none" />
+                <polygon points="371,144 358,155 348,148 359,138" fill="var(--gold)" stroke="none" />
+                <polygon points="306,345 294,335 300,324 312,332" fill="var(--rune-color)" stroke="none" />
+                <polygon points="94,345 106,335 100,324 88,332" fill="var(--gold)" stroke="none" />
+                <polygon points="29,144 42,155 52,148 41,138" fill="var(--rune-color)" stroke="none" />
+                <path d="M 200 46 L 200 84 M 200 316 L 200 354 M 46 200 L 84 200 M 316 200 L 354 200" stroke-width="1.6" />
+              </g>
+
+              <g class="rune-inner-ring" id="runeInnerRing" stroke="var(--gold)" fill="none">
+                <polygon points="200,72 310,136 310,264 200,328 90,264 90,136" stroke-width="1.8" opacity="0.82" />
+                <circle cx="200" cy="200" r="106" stroke="var(--rune-color)" stroke-width="1.5" stroke-dasharray="8 6" />
+              </g>
+            </svg>
+
+            <button
+              type="button"
+              class="rune-core-medallion"
+              id="runeRollBtn"
+              aria-label="点击随机刷新主系符文"
+              title="点击随机刷新主系基石符文">
+              <img
+                class="rune-core-img"
+                id="runeCoreImg"
+                src="{{ $defaultRune.icon | relURL }}"
+                alt="{{ $defaultRune.name }}"
+                width="112"
+                height="112" />
+            </button>
+          </div>
+
+          <div class="rune-active-meta" aria-live="polite">
+            <div class="rune-active-head">
+              <span class="rune-tree-pill" id="runeActiveTree">{{ $defaultTree.name }}</span>
+              <span class="rune-active-name" id="runeActiveName">{{ $defaultRune.name }}</span>
+            </div>
+            <span class="rune-roll-hint">// 点击符文图标随机切换主系符文</span>
+          </div>
+
+          <script type="application/json" id="runePoolData">{{ $flatRunes | jsonify | safeJS }}</script>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       03 CHAMPIONS — Full-Bleed Accent Beat + 7 Official Skin Splash Cards
+       ====================================================================== -->
+  {{- $firstChamp := index $h.championsSection.champions 0 -}}
+  <section
+    class="home-track track-chorus"
+    id="champions"
+    data-track-index="2"
+    data-track-num="03">
+    <span class="track-ghost-num" aria-hidden="true">03</span>
+    <div class="chorus-slash-bg" aria-hidden="true">
+      <div class="chorus-halftone halftone-dots"></div>
+    </div>
+
+    <div class="home-track-inner chorus-layout">
+      <div>
+        <div class="eyebrow">
+          <span>{{ $h.championsSection.eyebrow }}</span>
+          <svg class="eyebrow-crest" viewBox="0 0 64 14" fill="none" aria-hidden="true">
+            <line x1="0" y1="7" x2="23" y2="7" stroke="var(--chorus-accent)" stroke-width="1.4" />
+            <polygon points="32,1 39,7 32,13 25,7" fill="var(--chorus-ink)" stroke="var(--chorus-accent)" stroke-width="1.2" />
+            <line x1="41" y1="7" x2="64" y2="7" stroke="var(--chorus-accent)" stroke-width="1.4" />
+          </svg>
+        </div>
+
+        <div class="chorus-stage">
+          <div class="chorus-info">
+            <span class="chorus-skin-badge" id="chorusSkinBadge" style="--badge-accent: {{ $firstChamp.color }};">
+              <span>{{ $firstChamp.skinName }}</span>
+            </span>
+            <h2 class="chorus-champ-name" id="chorusChampName">{{ $firstChamp.name }}</h2>
+            <div class="chorus-meta" id="chorusMeta">{{ $firstChamp.cnName }}  |  {{ $firstChamp.lane }}  |  {{ $firstChamp.region }}  |  {{ $firstChamp.year }}</div>
+            <p class="chorus-quote" id="chorusQuote">{{ $firstChamp.quote }}</p>
+            <div class="chorus-pin-hint">
+              <span id="chorusPinStatus">HOVER TO PREVIEW · CLICK CARD TO LOCK · ESC TO RELEASE</span>
+              <button type="button" class="chorus-reset-btn" id="chorusResetBtn" hidden>ESC UNLOCK</button>
+            </div>
+          </div>
+
+          <!-- Widescreen Official Skin Splash Art Showcase -->
+          <div class="chorus-splash-frame" id="chorusSplashFrame" style="--splash-accent: {{ $firstChamp.color }};">
+            <img
+              class="chorus-splash-img"
+              id="chorusSplashImg"
+              src="{{ $firstChamp.splashImg | relURL }}"
+              alt="{{ $firstChamp.skinName }} {{ $firstChamp.cnName }}"
+              width="1215"
+              height="717" />
+            <span class="chorus-splash-caption" id="chorusSplashCaption">{{ $firstChamp.skinName }} · {{ $firstChamp.cnName }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Slanted Official Skin Loading Cards -->
+      <div class="champ-deck" id="champDeck" role="list" aria-label="本命英雄皮肤列表">
+        {{ range $i, $c := $h.championsSection.champions }}
+        <button
+          type="button"
+          class="champ-card-btn{{ if eq $i 0 }} is-active{{ end }}"
+          style="--champ-color: {{ $c.color }};"
+          data-champ-idx="{{ $i }}"
+          data-champ-name="{{ $c.name }}"
+          data-champ-cn="{{ $c.cnName }}"
+          data-champ-skin="{{ $c.skinName }}"
+          data-champ-lane="{{ $c.lane }}"
+          data-champ-region="{{ $c.region }}"
+          data-champ-year="{{ $c.year }}"
+          data-champ-color="{{ $c.color }}"
+          data-champ-splash="{{ $c.splashImg | relURL }}"
+          data-champ-quote="{{ $c.quote }}"
+          aria-label="{{ $c.skinName }} {{ $c.cnName }} ({{ $c.lane }})">
+          <span class="champ-card-inner">
+            <img
+              class="champ-card-art"
+              src="{{ $c.cardImg | relURL }}"
+              alt="{{ $c.skinName }} {{ $c.cnName }}"
+              loading="lazy"
+              width="308"
+              height="560" />
+            <span class="champ-card-scrim" aria-hidden="true"></span>
+            <span class="champ-card-top">
+              <span class="champ-card-num">0{{ add $i 1 }}</span>
+              <span class="champ-card-lane">{{ $c.lane }}</span>
+            </span>
+            <span class="champ-card-bottom">
+              <span class="champ-card-skin">{{ $c.skinName }}</span>
+              <span class="champ-card-en">{{ $c.cnName }}</span>
+            </span>
+          </span>
+        </button>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       04 ARMORY — LOL Mythic Item Card + ARTICLES & PROJECT Sections
+       ====================================================================== -->
+  <section class="home-track track-outro" id="armory" data-track-index="3" data-track-num="04">
+    <span class="track-ghost-num" aria-hidden="true">04</span>
+    <div class="home-track-inner">
+      <div class="outro-grid">
+        <!-- Left: In-Game LOL Mythic Item Tooltip Card -->
+        {{- $firstItem := index $h.armory.articles 0 -}}
+        <div class="mythic-item-card" aria-live="polite">
+          <div class="mythic-card-inner">
+            <div class="mythic-head">
+              <div class="mythic-icon-box" id="mythicIconSlot">
+                {{ partial "item-icon.html" $firstItem.icon }}
+              </div>
+              <div class="mythic-title-col">
+                <span class="mythic-tier" id="mythicTier">{{ $firstItem.tier }}</span>
+                <div class="mythic-name" id="mythicTitle">{{ $firstItem.plate }}</div>
+                <div class="mythic-meta-row">
+                  <span class="mythic-stack" id="mythicStack">{{ $firstItem.stack }}</span>
+                  <span class="mythic-gold" id="mythicGold">{{ $firstItem.gold }} G</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- LOL Item Stat Bars (ATK / AP / DEF) -->
+            <div class="mythic-stats">
+              <div class="stat-row">
+                <div class="stat-label-row">
+                  <span>攻击力 · ATK</span>
+                  <strong id="statAtkVal">+{{ $firstItem.stats.atk }}</strong>
+                </div>
+                <div class="stat-track">
+                  <div class="stat-fill is-atk" id="statAtkBar" style="width: {{ $firstItem.stats.atk }}%;"></div>
+                </div>
+              </div>
+
+              <div class="stat-row">
+                <div class="stat-label-row">
+                  <span>法术强度 · AP</span>
+                  <strong id="statApVal">+{{ $firstItem.stats.ap }}</strong>
+                </div>
+                <div class="stat-track">
+                  <div class="stat-fill is-ap" id="statApBar" style="width: {{ $firstItem.stats.ap }}%;"></div>
+                </div>
+              </div>
+
+              <div class="stat-row">
+                <div class="stat-label-row">
+                  <span>护甲魔抗 · DEF</span>
+                  <strong id="statDefVal">+{{ $firstItem.stats.def }}</strong>
+                </div>
+                <div class="stat-track">
+                  <div class="stat-fill is-def" id="statDefBar" style="width: {{ $firstItem.stats.def }}%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Unique Passive Tooltip Block -->
+            <div class="mythic-passive" id="mythicPassive">{{ $firstItem.passive }}</div>
+          </div>
+        </div>
+
+        <!-- Hidden Item Icon Templates -->
+        <div hidden id="itemIconTemplates">
+          <template data-item-icon="aegis">{{ partial "item-icon.html" "aegis" }}</template>
+          <template data-item-icon="grimoire">{{ partial "item-icon.html" "grimoire" }}</template>
+          <template data-item-icon="blade">{{ partial "item-icon.html" "blade" }}</template>
+        </div>
+
+        <!-- Right: ARTICLES Block + Separate PROJECT Block -->
+        <div class="armory-right-col">
+          <div class="eyebrow">
+            <span>{{ $h.armory.eyebrow }}</span>
+            <svg class="eyebrow-crest" viewBox="0 0 64 14" fill="none" aria-hidden="true">
+              <line x1="0" y1="7" x2="23" y2="7" stroke="var(--gold)" stroke-width="1.4" />
+              <polygon points="32,1 39,7 32,13 25,7" fill="var(--accent)" stroke="var(--gold)" stroke-width="1.2" />
+              <line x1="41" y1="7" x2="64" y2="7" stroke="var(--gold)" stroke-width="1.4" />
+            </svg>
+          </div>
+
+          <!-- Group 1: ARTICLES -->
+          <div class="armory-group">
+            <h2 class="section-title armory-group-title">{{ $h.armory.articlesTitle }}</h2>
+            <ul class="project-list">
+              {{ range $i, $a := $h.armory.articles }}
+              <li class="project-item">
+                <a
+                  class="project-link{{ if eq $i 0 }} is-active{{ end }}"
+                  href="{{ if $a.external }}{{ $a.url }}{{ else }}{{ $a.url | relURL }}{{ end }}"
+                  {{ if $a.external }}target="_blank" rel="noopener"{{ end }}
+                  data-plate="{{ $a.plate }}"
+                  data-tier="{{ $a.tier }}"
+                  data-gold="{{ $a.gold }}"
+                  data-icon="{{ $a.icon }}"
+                  data-stack="{{ $a.stack }}"
+                  data-passive="{{ $a.passive }}"
+                  data-atk="{{ $a.stats.atk }}"
+                  data-ap="{{ $a.stats.ap }}"
+                  data-def="{{ $a.stats.def }}">
+                  <span class="project-idx">{{ $a.index }}</span>
+                  <span>
+                    <span class="project-name">{{ $a.name }}</span>
+                    <span class="project-desc">{{ $a.desc }}</span>
+                    <span class="project-tags">
+                      {{ range $a.tags }}<span class="project-tag">{{ . }}</span>{{ end }}
+                    </span>
+                  </span>
+                  <span class="project-badge">{{ $a.license }}</span>
+                </a>
+              </li>
+              {{ end }}
+            </ul>
+          </div>
+
+          <!-- Group 2: PROJECT (SoCscan & Veneer) -->
+          <div class="armory-group is-projects">
+            <h2 class="section-title armory-group-title">{{ $h.armory.projectsTitle }}</h2>
+            <ul class="project-list">
+              {{ range $p := $h.armory.projects }}
+              <li class="project-item">
+                <a
+                  class="project-link"
+                  href="{{ if $p.external }}{{ $p.url }}{{ else }}{{ $p.url | relURL }}{{ end }}"
+                  {{ if $p.external }}target="_blank" rel="noopener"{{ end }}
+                  data-plate="{{ $p.plate }}"
+                  data-tier="{{ $p.tier }}"
+                  data-gold="{{ $p.gold }}"
+                  data-icon="{{ $p.icon }}"
+                  data-stack="{{ $p.stack }}"
+                  data-passive="{{ $p.passive }}"
+                  data-atk="{{ $p.stats.atk }}"
+                  data-ap="{{ $p.stats.ap }}"
+                  data-def="{{ $p.stats.def }}">
+                  <span class="project-idx">{{ $p.index }}</span>
+                  <span>
+                    <span class="project-name">{{ $p.name }}</span>
+                    <span class="project-desc">{{ $p.desc }}</span>
+                    <span class="project-tags">
+                      {{ range $p.tags }}<span class="project-tag">{{ . }}</span>{{ end }}
+                    </span>
+                  </span>
+                  <span class="project-badge">{{ $p.license }}</span>
+                </a>
+              </li>
+              {{ end }}
+            </ul>
+          </div>
+
+          <div class="outro-footer-bar">
+            <span>© {{ now.Year }} SOLOWALKER · SUMMONER'S RIFT</span>
+            <button type="button" class="recall-btn" id="recallBtn">
+              <span>&lt;&lt; RECALL 回城</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Right-Edge 4-Diamond Chapter Rail -->
+<nav class="chapter-rail" id="chapterRail" aria-label="首页章节导航">
+  <button type="button" class="chapter-dot is-active" data-goto="0" data-label="01 SUMMONER" aria-label="跳转到 01 Summoner"></button>
+  <button type="button" class="chapter-dot" data-goto="1" data-label="02 RUNES" aria-label="跳转到 02 Runes"></button>
+  <button type="button" class="chapter-dot" data-goto="2" data-label="03 CHAMPIONS" aria-label="跳转到 03 Champions"></button>
+  <button type="button" class="chapter-dot" data-goto="3" data-label="04 ARMORY" aria-label="跳转到 04 Armory"></button>
+</nav>
+
+<!-- Bottom-Right Snap Paging Toggle (逐屏 / 连续) -->
+<button type="button" class="paging-toggle" id="pagingToggle" data-mode="snap" aria-label="切换逐屏或连续滚动">
+  <span><i class="paging-dot"></i><em id="pagingLabel" style="font-style:normal;">逐屏</em></span>
+</button>
+
+<!-- Diagonal Comic / Hextech Slash Wipe Curtain -->
+<div class="slash-curtain" id="slashCurtain" aria-hidden="true">
+  <span class="slash-num" id="slashNum">01</span>
+</div>
+{{ end }}
+
+{{ define "scripts_extra" }}
+  {{ $homeJs := resources.Get "js/home.js" | minify | fingerprint }}
+  <script src="{{ $homeJs.RelPermalink }}" defer></script>
 {{ end }}

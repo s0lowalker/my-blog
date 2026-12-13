@@ -1,0 +1,25 @@
+{{- $id := . -}}
+{{- if eq $id "aegis" -}}
+  <!-- Hextech Aegis Shield -->
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+    <path d="M32 6 L54 15 V33 C54 46 44 54 32 59 C20 54 10 46 10 33 V15 Z" fill="currentColor" fill-opacity="0.16" />
+    <path d="M32 14 L46 20 V32 C46 41 39 47 32 51 C25 47 18 41 18 32 V20 Z" stroke="#0ac8b9" stroke-width="1.8" />
+    <polygon points="32,22 39,32 32,42 25,32" fill="#0ac8b9" stroke="none" />
+  </svg>
+{{- else if eq $id "grimoire" -}}
+  <!-- Runic Grimoire Tome -->
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14 12 H48 C50 12 52 14 52 16 V52 H18 C14 52 12 49 12 46 V16 C12 13 13 12 14 12 Z" fill="currentColor" fill-opacity="0.16" />
+    <path d="M18 12 V52 M12 46 H52" />
+    <polygon points="35,21 42,30 35,39 28,30" stroke="#0ac8b9" fill="#0ac8b9" fill-opacity="0.3" />
+    <circle cx="35" cy="30" r="2.5" fill="#f5dea2" stroke="none" />
+  </svg>
+{{- else -}}
+  <!-- Shadow Blade -->
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M52 10 L44 26 L22 48 L16 42 L38 20 Z" fill="currentColor" fill-opacity="0.2" />
+    <path d="M12 52 L22 42 M18 34 L30 46" stroke="#f5dea2" stroke-width="2.8" />
+    <path d="M28 36 L47 17" stroke="#0ac8b9" stroke-width="1.8" />
+    <polygon points="52,10 50,18 44,12" fill="#0ac8b9" stroke="none" />
+  </svg>
+{{- end -}}

@@ -1,83 +1,49 @@
 <!DOCTYPE html>
-<html lang="{{ default .Site.Language.Lang .Site.LanguageCode }}" dir="{{ default "ltr" .Site.Language.LanguageDirection }}">
+<html lang="{{ default "zh-cn" .Site.LanguageCode }}">
 <head>
-  {{ partial "docs/html-head" . }}
-  {{ partial "docs/inject/head" . }}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ if .IsHome }}{{ .Site.Title }} · 召唤师笔记{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 140 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}" />
+  <link rel="icon" href="{{ .Site.Params.avatar | relURL }}" />
+  {{ with .OutputFormats.Get "rss" -}}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}" />
+  {{- end }}
+
+  <!-- Instant Zero-FOUC Theme Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('solowalker-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Display Typography (Barlow Condensed + Cinzel with fast swap & system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
+
+  {{ $siteCss := resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $siteCss.RelPermalink }}" />
+  {{ block "head_extra" . }}{{ end }}
 </head>
-<body dir="{{ default "ltr" .Site.Language.LanguageDirection }}">
-  {{ partial "top-header" . }}
-  <input type="checkbox" class="hidden toggle" id="menu-control" />
-  <input type="checkbox" class="hidden toggle" id="toc-control" />
-  <main class="container flex">
-    <aside class="book-menu">
-      <div class="book-menu-content">
-        {{ template "menu" . }}
-      </div>
-    </aside>
+<body class="{{ block "body_class" . }}{{ end }}">
+  {{ partial "header.html" . }}
 
-    <div class="book-page">
-      <header class="book-header">
-        {{ template "header" . }}
-      </header>
-
-      {{ partial "docs/inject/content-before" . }}
-      {{ template "main" . }}
-      {{ partial "docs/inject/content-after" . }}
-
-      <footer class="book-footer">
-        {{ template "footer" . }}
-        {{ partial "docs/inject/footer" . }}
-      </footer>
-
-      {{ template "comments" . }}
-
-      <label for="menu-control" class="hidden book-menu-overlay"></label>
+  {{ block "shell" . }}
+    <div class="page-shell">
+      <main class="page-main">
+        {{ block "main" . }}{{ end }}
+      </main>
+      {{ partial "footer.html" . }}
     </div>
+  {{ end }}
 
-    {{ if default true (default .Site.Params.BookToC .Params.BookToC) }}
-    <aside class="book-toc">
-      <div class="book-toc-content">
-        {{ template "toc" . }}
-      </div>
-    </aside>
-    {{ end }}
-  </main>
-
-  {{ partial "docs/inject/body" . }}
+  {{ $siteJs := resources.Get "js/site.js" | minify | fingerprint }}
+  <script src="{{ $siteJs.RelPermalink }}" defer></script>
+  {{ block "scripts_extra" . }}{{ end }}
 </body>
 </html>
-
-{{ define "menu" }}
-  {{ partial "docs/menu" . }}
-{{ end }}
-
-{{ define "header" }}
-  {{ partial "docs/header" . }}
-  {{ if default true (default .Site.Params.BookToC .Params.BookToC) }}
-  <aside class="hidden clearfix">
-    {{ template "toc" . }}
-  </aside>
-  {{ end }}
-{{ end }}
-
-{{ define "footer" }}
-  {{ partial "docs/footer" . }}
-{{ end }}
-
-{{ define "comments" }}
-  {{ if and .Content (default true (default .Site.Params.BookComments .Params.BookComments)) }}
-  <div class="book-comments">
-    {{- partial "docs/comments" . -}}
-  </div>
-  {{ end }}
-{{ end }}
-
-{{ define "main" }}
-  <article class="markdown book-article">
-    {{- .Content -}}
-  </article>
-{{ end }}
-
-{{ define "toc" }}
-  {{ partial "docs/toc" . }}
-{{ end }}

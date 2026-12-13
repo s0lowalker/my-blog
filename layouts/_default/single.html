@@ -1,0 +1,103 @@
+{{ define "head_extra" }}
+  {{ $readCss := resources.Get "css/reading.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $readCss.RelPermalink }}" />
+{{ end }}
+
+{{ define "main" }}
+{{- $hasToc := and (gt (len .TableOfContents) 80) (ne .Params.bookToc false) -}}
+{{- $cat := partial "post-category.html" . -}}
+{{- $allDocs := sort (where .Site.RegularPages "Section" "docs") "Date" "desc" -}}
+{{- $prevPage := false -}}
+{{- $nextPage := false -}}
+{{- range $idx, $p := $allDocs -}}
+  {{- if eq $p.RelPermalink $.RelPermalink -}}
+    {{- if gt $idx 0 -}}{{- $prevPage = index $allDocs (sub $idx 1) -}}{{- end -}}
+    {{- if lt (add $idx 1) (len $allDocs) -}}{{- $nextPage = index $allDocs (add $idx 1) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<div class="reader-shell{{ if $hasToc }} with-outline{{ end }}">
+  {{ if $hasToc }}
+  <aside class="reader-outline-rail" aria-label="文章目录">
+    <p class="outline-heading">OUTLINE // 目录</p>
+    <nav class="toc-nav" id="tocDesktop">
+      {{ .TableOfContents }}
+    </nav>
+  </aside>
+  {{ end }}
+
+  <article class="reader-main">
+    <!-- Top Byline Bar -->
+    <div class="reader-byline">
+      <a class="reader-back-link" href="{{ printf "/blog/?cat=%s" ($cat | urlquery) | relURL }}">
+        <span>← BLOG</span>
+      </a>
+
+      <div class="reader-meta-items">
+        <a class="reader-cat-pill" href="{{ printf "/blog/?cat=%s" ($cat | urlquery) | relURL }}">{{ $cat }}</a>
+        {{ if not .Date.IsZero }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{ end }}
+        <span>{{ .WordCount }} 字 · {{ .ReadingTime }} min</span>
+        {{ if $hasToc }}
+          <button type="button" class="toc-mobile-toggle" id="tocMobileToggle" aria-expanded="false">
+            目录 +
+          </button>
+        {{ end }}
+      </div>
+    </div>
+
+    {{ if $hasToc }}
+    <div class="toc-mobile-drawer" id="tocMobileDrawer">
+      <p class="outline-heading">OUTLINE // 目录</p>
+      <nav class="toc-nav">
+        {{ .TableOfContents }}
+      </nav>
+    </div>
+    {{ end }}
+
+    <!-- Article Title Header -->
+    <header class="reader-header">
+      <h1 class="reader-title">{{ .Title }}</h1>
+      {{ with .Params.tags }}
+      <div class="reader-tags">
+        {{ range . }}<span class="reader-tag"># {{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+    </header>
+
+    <!-- Main Markdown Prose -->
+    <div class="prose" id="articleProse">
+      {{ .Content }}
+    </div>
+
+    <!-- Prev / Next Article Navigation -->
+    {{ if or $prevPage $nextPage }}
+    <nav class="reader-pager" aria-label="上下篇导航">
+      {{ with $prevPage }}
+      <a class="pager-card" href="{{ .RelPermalink }}">
+        <span class="pager-dir">← NEWER</span>
+        <span class="pager-name">{{ .Title }}</span>
+      </a>
+      {{ end }}
+      {{ with $nextPage }}
+      <a class="pager-card is-next" href="{{ .RelPermalink }}">
+        <span class="pager-dir">OLDER →</span>
+        <span class="pager-name">{{ .Title }}</span>
+      </a>
+      {{ end }}
+    </nav>
+    {{ end }}
+  </article>
+</div>
+
+<!-- Image Zoom Lightbox -->
+<div class="lightbox-backdrop" id="imgLightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <img id="imgLightboxTarget" src="" alt="" />
+</div>
+{{ end }}
+
+{{ define "scripts_extra" }}
+  {{ $readJs := resources.Get "js/reading.js" | minify | fingerprint }}
+  <script src="{{ $readJs.RelPermalink }}" defer></script>
+{{ end }}

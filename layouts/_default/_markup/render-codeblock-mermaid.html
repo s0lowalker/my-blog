@@ -1,10 +1,40 @@
-{{- /* Render ```mermaid fenced code blocks as Mermaid diagrams. */ -}}
+{{- /* Render ```mermaid fenced code blocks with Light/Dark Hextech theme support */ -}}
 {{- if not (.Page.Store.Get "mermaid") -}}
-{{- /* Include the script only once per page. */ -}}
 <script src="{{ "mermaid.min.js" | relURL }}"></script>
-{{- with resources.Get "mermaid.json" }}
-<script>mermaid.initialize({{ .Content | safeJS }})</script>
-{{- end }}
+<script>
+  (function () {
+    var baseConfig = {{ with resources.Get "mermaid.json" }}{{ .Content | safeJS }}{{ else }}{}{{ end }};
+    function renderMermaidDiagrams() {
+      if (typeof mermaid === 'undefined') return;
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var cfg = Object.assign({}, baseConfig, {
+        startOnLoad: false,
+        theme: isDark ? 'dark' : 'default'
+      });
+      mermaid.initialize(cfg);
+      var nodes = document.querySelectorAll('pre.mermaid');
+      nodes.forEach(function (el) {
+        if (!el.dataset.mermaidSrc) {
+          el.dataset.mermaidSrc = el.textContent;
+        } else {
+          el.removeAttribute('data-processed');
+          el.textContent = el.dataset.mermaidSrc;
+        }
+      });
+      if (typeof mermaid.run === 'function') {
+        mermaid.run({ nodes: nodes });
+      } else if (typeof mermaid.init === 'function') {
+        mermaid.init(undefined, nodes);
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderMermaidDiagrams);
+    } else {
+      renderMermaidDiagrams();
+    }
+    window.addEventListener('solowalker:themechange', renderMermaidDiagrams);
+  })();
+</script>
 {{- .Page.Store.Set "mermaid" true -}}
 {{- end -}}
 <pre class="mermaid">{{ .Inner }}</pre>

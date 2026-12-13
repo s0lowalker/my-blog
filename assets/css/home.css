@@ -1,0 +1,1443 @@
+/* ==========================================================================
+   HOMEPAGE — 4-Section Song / Rift Act Structure (01 Intro -> 04 Outro)
+   ========================================================================== */
+
+body.is-home {
+  overflow-x: clip;
+}
+
+.home-stage {
+  position: relative;
+}
+
+.home-track {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(1.25rem, 3.2svh, 2.5rem)) var(--gutter) clamp(2rem, 5svh, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+  border-bottom: 1px solid var(--rule);
+}
+
+.home-track-inner {
+  width: 100%;
+  max-width: 78rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.home-track.is-entering .home-track-inner {
+  animation: track-soft-enter 520ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes track-soft-enter {
+  from {
+    opacity: 0.72;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section Number Watermark */
+.track-ghost-num {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3.5rem);
+  top: calc(var(--header-h) + 0.5rem);
+  font-family: var(--display);
+  font-size: clamp(4.5rem, 11vw, 9rem);
+  font-weight: 700;
+  line-height: 0.85;
+  color: var(--ink);
+  opacity: 0.045;
+  transform: skew(-10deg);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Right-Edge Chapter Rail & Bottom-Right Snap Paging Toggle
+   ========================================================================== */
+
+.chapter-rail {
+  position: fixed;
+  right: clamp(0.65rem, 1.8vw, 1.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.chapter-dot {
+  position: relative;
+  width: 0.72rem;
+  height: 0.72rem;
+  border: 1.5px solid var(--gold);
+  background: var(--paper);
+  transform: rotate(45deg);
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--snap), background-color var(--snap), border-color var(--snap), box-shadow var(--snap);
+}
+
+.chapter-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding: 0.16rem 0.45rem;
+  background: var(--ink);
+  color: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--snap);
+}
+
+.chapter-dot:hover::after,
+.chapter-dot:focus-visible::after {
+  opacity: 1;
+}
+
+.chapter-dot.is-active {
+  background: var(--accent);
+  border-color: var(--gold-bright);
+  transform: rotate(45deg) scale(1.28);
+  box-shadow: 0 0 12px var(--hex-glow);
+}
+
+.paging-toggle {
+  position: fixed;
+  right: clamp(0.85rem, 2vw, 1.65rem);
+  bottom: clamp(0.9rem, 2.2svh, 1.6rem);
+  z-index: 160;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.8rem;
+  background: var(--paper-elevated);
+  border: 1.5px solid var(--gold);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transform: skew(-10deg);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 20%, transparent);
+  transition: transform var(--snap), background-color var(--snap), color var(--snap);
+}
+
+.paging-toggle > span {
+  transform: skew(10deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.paging-dot {
+  width: 0.46rem;
+  height: 0.46rem;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.paging-toggle[data-mode="free"] .paging-dot {
+  background: var(--muted);
+}
+
+.paging-toggle:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ==========================================================================
+   01 INTRO — Summoner Hero + Hextech Mastery Ring + Strummable Energy Strings
+   ========================================================================== */
+
+.track-intro {
+  background:
+    radial-gradient(circle at 18% 48%, color-mix(in srgb, var(--accent-alt) 13%, transparent) 0%, transparent 46%),
+    radial-gradient(circle at 82% 28%, color-mix(in srgb, var(--gold) 12%, transparent) 0%, transparent 42%),
+    var(--paper);
+}
+
+.intro-rift-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rift-parallax-slow,
+.rift-parallax-fast {
+  transition: transform 280ms cubic-bezier(.22, .85, .28, 1);
+  will-change: transform;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, 23rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.8rem);
+}
+
+/* Mastery Crest Frame around Avatar */
+.summoner-emblem {
+  position: relative;
+  width: min(21rem, 72vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.summoner-halftone {
+  position: absolute;
+  inset: -10% -8% -8% -10%;
+  border-radius: 50%;
+  color: var(--gold);
+  opacity: 0.24;
+  mask-image: radial-gradient(circle at 35% 65%, #000 10%, transparent 66%);
+  -webkit-mask-image: radial-gradient(circle at 35% 65%, #000 10%, transparent 66%);
+  pointer-events: none;
+}
+
+.summoner-ring-svg {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  pointer-events: none;
+}
+
+.summoner-ring-outer {
+  transform-origin: center;
+  animation: slow-orbit 34s linear infinite;
+}
+
+.summoner-ring-inner {
+  transform-origin: center;
+  animation: slow-orbit 22s linear infinite reverse;
+}
+
+@keyframes slow-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.summoner-avatar-wrap {
+  position: relative;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep) 50%, var(--accent));
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--ink) 26%, transparent), 0 0 28px var(--hex-glow);
+  transition: transform var(--beat);
+}
+
+.summoner-emblem:hover .summoner-avatar-wrap {
+  transform: scale(1.035);
+}
+
+.summoner-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--paper);
+}
+
+.summoner-rank-tag {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%) skew(-10deg);
+  padding: 0.22rem 0.78rem;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  border: 1.5px solid var(--gold);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+/* Wordmark + Equalizer + Motto */
+.intro-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.intro-wordmark-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.intro-wordmark {
+  font-family: var(--display);
+  font-size: clamp(3.6rem, 9.2vw, 7.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  margin: 0;
+  transform: skew(-11deg) rotate(-3deg);
+  transform-origin: left bottom;
+  color: var(--ink);
+  text-shadow: 5px 5px 0 var(--gold-wash);
+}
+
+.intro-wordmark .wm-accent {
+  color: var(--accent);
+}
+
+/* Pure LOL Summoner HUD Health / Mana & Level Strip */
+.summoner-hud-strip {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 26rem;
+}
+
+.hud-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+  transform: skew(-14deg);
+}
+
+.hud-bar-track {
+  height: 0.56rem;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  overflow: hidden;
+  position: relative;
+}
+
+.hud-bar-track.is-mana {
+  height: 0.38rem;
+  width: 84%;
+}
+
+.hud-bar-fill {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  transition: width 320ms cubic-bezier(.19, 1, .22, 1), filter 220ms ease;
+}
+
+.hud-bar-track.is-hp .hud-bar-fill {
+  width: 92%;
+  background: linear-gradient(90deg, #0d9488 0%, #10b981 62%, #34d399 100%);
+}
+
+.hud-bar-track.is-mana .hud-bar-fill {
+  width: 78%;
+  background: linear-gradient(90deg, var(--accent) 0%, #38bdf8 65%, var(--gold-bright) 100%);
+}
+
+.summoner-hud-strip.is-overcharged .hud-bar-track.is-hp .hud-bar-fill {
+  width: 100%;
+  filter: brightness(1.25);
+}
+
+.summoner-hud-strip.is-overcharged .hud-bar-track.is-mana .hud-bar-fill {
+  width: 100%;
+  filter: brightness(1.3);
+}
+
+.hud-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hud-chip {
+  padding: 0.14rem 0.52rem;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  border: 1px solid var(--gold);
+  transform: skew(-10deg);
+}
+
+.hud-chip.is-role {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.hud-chip.is-ready {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.intro-motto {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+  line-height: 1.75;
+  color: var(--ink);
+  font-weight: 500;
+  border-left: 3px solid var(--gold);
+  padding-left: 1rem;
+}
+
+.intro-motto-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.94em;
+}
+
+.intro-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.45rem;
+}
+
+.lol-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.56rem 1.3rem;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: skew(-12deg);
+  border: 1.5px solid var(--gold);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 4px 4px 0 var(--gold);
+  transition: transform var(--snap), box-shadow var(--snap), background-color var(--snap), color var(--snap);
+}
+
+.lol-btn > span {
+  transform: skew(12deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lol-btn:hover {
+  transform: skew(-12deg) translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.lol-btn.is-ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.lol-btn.is-ghost:hover {
+  background: var(--gold-wash);
+  box-shadow: 4px 4px 0 var(--gold);
+}
+
+.intro-strum-hint {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   02 VERSE — Rune Page & Abilities (P / Q / W / E / R) + SVG Hextech Rune Dial
+   ========================================================================== */
+
+.track-verse {
+  background:
+    linear-gradient(160deg, transparent 58%, color-mix(in srgb, var(--gold) 7%, transparent) 100%),
+    var(--paper);
+}
+
+.verse-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(16rem, 0.88fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.verse-header {
+  margin-bottom: 1.5rem;
+}
+
+.verse-title {
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  margin-top: 0.35rem;
+}
+
+.verse-quote {
+  margin: 0.9rem 0 0;
+  font-family: var(--serif-lol);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* Ability / Rune Tracklist */
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.skill-item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.skill-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 0.9rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--snap), padding-left var(--snap);
+}
+
+.skill-key {
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  border: 1.5px solid var(--gold);
+  background: var(--paper-elevated);
+  color: var(--ink);
+  transform: skew(-10deg);
+  transition: background-color var(--snap), color var(--snap), border-color var(--snap), box-shadow var(--snap);
+}
+
+.skill-key > span {
+  transform: skew(10deg);
+}
+
+.skill-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.skill-name {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.skill-rune {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.skill-action {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.skill-btn:hover,
+.skill-btn.is-active {
+  background: var(--gold-wash);
+  padding-left: 1.25rem;
+}
+
+.skill-btn.is-active .skill-key {
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  border-color: var(--gold-bright);
+  box-shadow: 3px 3px 0 var(--skill-accent, var(--accent));
+}
+
+.skill-btn.is-active .skill-action {
+  color: var(--accent-text);
+}
+
+.skill-note {
+  margin-top: 1.2rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-left: 3.5px solid var(--active-skill-accent, var(--gold));
+  font-size: 0.98rem;
+  line-height: 1.7;
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  min-height: 3.9rem;
+}
+
+.skill-note-code {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* Interactive Click-to-Roll LOL Keystone Rune Dial */
+.rune-dial-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.05rem;
+  --rune-color: #c8aa6e;
+}
+
+.rune-dial-card {
+  position: relative;
+  width: min(22.5rem, 78vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.rune-dial-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rune-outer-ring {
+  transform-origin: 200px 200px;
+  transition: transform 640ms cubic-bezier(.19, 1, .22, 1), stroke var(--snap);
+}
+
+.rune-inner-ring {
+  transform-origin: 200px 200px;
+  transition: transform 640ms cubic-bezier(.19, 1, .22, 1), stroke var(--snap);
+}
+
+.rune-core-medallion {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--rune-color) 32%, #0c182a), #07101c 80%);
+  border: 2.5px solid var(--rune-color);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--rune-color) 44%, transparent), inset 0 0 22px rgba(0, 0, 0, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 0.65rem;
+  cursor: pointer;
+  transition: border-color var(--snap), box-shadow var(--snap), transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.rune-core-medallion:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 44px color-mix(in srgb, var(--rune-color) 65%, transparent), inset 0 0 18px rgba(0, 0, 0, 0.6);
+}
+
+.rune-core-medallion:active {
+  transform: scale(0.95);
+}
+
+.rune-core-medallion.is-swapping {
+  transform: scale(0.88) rotate(14deg);
+}
+
+.rune-core-img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--rune-color) 70%, transparent));
+  transition: opacity 150ms ease;
+}
+
+.rune-core-medallion.is-swapping .rune-core-img {
+  opacity: 0.4;
+}
+
+.rune-active-meta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.rune-active-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.rune-tree-pill {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.14rem 0.56rem;
+  background: var(--badge-bg);
+  color: var(--rune-color);
+  border: 1px solid var(--rune-color);
+  transform: skew(-10deg);
+}
+
+.rune-active-name {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.rune-roll-hint {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   03 CHORUS — Full-Bleed Dramatic Accent + Champion Pool Sleeve Cards
+   ========================================================================== */
+
+.track-chorus {
+  background: var(--chorus-bg);
+  color: var(--chorus-ink);
+  border-bottom-color: color-mix(in srgb, var(--chorus-ink) 18%, transparent);
+}
+
+.track-chorus .eyebrow {
+  color: var(--chorus-accent);
+}
+
+.track-chorus .eyebrow-wave {
+  color: var(--chorus-ink);
+}
+
+.track-chorus .track-ghost-num {
+  color: var(--chorus-ink);
+  opacity: 0.08;
+}
+
+/* Bold Diagonal Black Comic Slash */
+.chorus-slash-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.chorus-slash-bg::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  right: -12%;
+  width: 58%;
+  height: 140%;
+  background: var(--chorus-slash);
+  transform: skew(-18deg);
+  border-left: 4px solid var(--chorus-accent);
+  opacity: 0.92;
+}
+
+.chorus-halftone {
+  position: absolute;
+  left: -2rem;
+  bottom: -2rem;
+  width: 24rem;
+  height: 18rem;
+  color: var(--chorus-ink);
+  opacity: 0.14;
+  mask-image: linear-gradient(35deg, #000 10%, transparent 72%);
+  -webkit-mask-image: linear-gradient(35deg, #000 10%, transparent 72%);
+}
+
+.chorus-layout {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.6rem, 3.8svh, 2.8rem);
+}
+
+.chorus-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 29rem);
+  align-items: center;
+  gap: clamp(1.4rem, 3.2vw, 2.8rem);
+  margin-top: 0.75rem;
+}
+
+.chorus-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.chorus-skin-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.72rem;
+  background: rgba(7, 16, 28, 0.78);
+  border: 1.5px solid var(--badge-accent, var(--chorus-accent));
+  color: #f8f5ec;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: skew(-10deg);
+  box-shadow: 3px 3px 0 var(--badge-accent, var(--chorus-accent));
+}
+
+.chorus-skin-badge > span {
+  transform: skew(10deg);
+}
+
+.chorus-champ-name {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0.25rem 0 0;
+  transform: skew(-10deg) rotate(-2deg);
+  transform-origin: left bottom;
+  color: var(--chorus-ink);
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.38);
+}
+
+.chorus-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--chorus-accent);
+  font-weight: 600;
+}
+
+.chorus-quote {
+  margin: 0.2rem 0 0;
+  font-size: clamp(0.98rem, 1.38vw, 1.12rem);
+  line-height: 1.62;
+  max-width: 34rem;
+  color: color-mix(in srgb, var(--chorus-ink) 92%, transparent);
+}
+
+.chorus-pin-hint {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: color-mix(in srgb, var(--chorus-ink) 70%, transparent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chorus-reset-btn {
+  background: transparent;
+  border: 1px solid var(--chorus-accent);
+  color: var(--chorus-accent);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0.14rem 0.5rem;
+  cursor: pointer;
+}
+
+.chorus-reset-btn[hidden] {
+  display: none;
+}
+
+/* Widescreen Hextech-Framed Official Skin Splash Art Showcase */
+.chorus-splash-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px solid var(--splash-accent, var(--chorus-accent));
+  background: #060d18;
+  transform: skew(-5deg);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45), 0 18px 36px rgba(0, 0, 0, 0.45);
+  transition: border-color var(--snap), box-shadow var(--snap);
+}
+
+.chorus-splash-img {
+  width: 112%;
+  height: 106%;
+  margin-left: -6%;
+  margin-top: -2%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: skew(5deg);
+  transition: opacity 180ms ease, transform 380ms cubic-bezier(.19, 1, .22, 1);
+}
+
+.chorus-splash-frame.is-swapping .chorus-splash-img {
+  opacity: 0.65;
+  transform: skew(5deg) scale(1.03);
+}
+
+.chorus-splash-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.4rem 1rem 0.55rem;
+  background: linear-gradient(to top, rgba(5, 10, 18, 0.92) 0%, rgba(5, 10, 18, 0.5) 55%, transparent 100%);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: #f5dea2;
+  text-align: right;
+  pointer-events: none;
+}
+
+/* 7 Slanted Official Skin Loading Cards (hitbox stays fixed while inner lifts!) */
+.champ-deck {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.15vw, 0.9rem);
+  padding-top: 0.5rem;
+}
+
+.champ-card-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  height: clamp(11.5rem, 26svh, 15.6rem);
+  outline: none;
+}
+
+.champ-card-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.68rem 0.62rem;
+  background: #060e1a;
+  border: 1.5px solid color-mix(in srgb, var(--chorus-accent) 48%, transparent);
+  color: #f8f5ec;
+  transform: skew(-6deg);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42);
+  transition: transform var(--snap), border-color var(--snap), box-shadow var(--snap);
+  overflow: hidden;
+}
+
+.champ-card-inner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--champ-color, var(--chorus-accent));
+  z-index: 4;
+}
+
+.champ-card-art {
+  position: absolute;
+  inset: -4% -12%;
+  width: 124%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center 14%;
+  transform: skew(6deg);
+  transition: transform 360ms cubic-bezier(.19, 1, .22, 1), filter var(--snap);
+  filter: saturate(0.92) brightness(0.9);
+  z-index: 1;
+}
+
+.champ-card-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(5, 10, 18, 0.68) 0%, transparent 28%),
+    linear-gradient(to top, rgba(5, 10, 18, 0.94) 0%, rgba(5, 10, 18, 0.55) 38%, transparent 68%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.champ-card-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: #f8f5ec;
+  transform: skew(6deg);
+}
+
+.champ-card-num {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  font-weight: 700;
+}
+
+.champ-card-lane {
+  padding: 0.08rem 0.34rem;
+  background: rgba(6, 14, 26, 0.78);
+  border: 1px solid color-mix(in srgb, var(--champ-color) 75%, transparent);
+  color: var(--champ-color);
+  font-weight: 700;
+  font-size: 0.62rem;
+}
+
+.champ-card-bottom {
+  transform: skew(6deg);
+  position: relative;
+  z-index: 3;
+}
+
+.champ-card-skin {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  color: #f5dea2;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+.champ-card-en {
+  font-family: var(--body);
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  display: block;
+  margin-top: 0.14rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+.champ-card-btn:hover .champ-card-inner,
+.champ-card-btn:focus-visible .champ-card-inner,
+.champ-card-btn.is-active .champ-card-inner {
+  transform: skew(-6deg) translateY(-14px);
+  border-color: var(--champ-color, var(--chorus-accent));
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.55), 0 0 0 1.5px var(--champ-color);
+}
+
+.champ-card-btn:hover .champ-card-art,
+.champ-card-btn.is-active .champ-card-art {
+  transform: skew(6deg) scale(1.07);
+  filter: saturate(1.12) brightness(1.04);
+}
+
+.champ-card-btn.is-pinned .champ-card-inner {
+  transform: skew(-6deg) translateY(-18px);
+  box-shadow: 0 22px 38px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--champ-color), 0 0 24px color-mix(in srgb, var(--champ-color) 45%, transparent);
+}
+
+/* ==========================================================================
+   04 ARMORY — In-Game LOL Mythic Item Tooltip Card + Project Rack + RECALL
+   ========================================================================== */
+
+.track-outro {
+  background:
+    radial-gradient(circle at 20% 72%, color-mix(in srgb, var(--gold) 11%, transparent) 0%, transparent 45%),
+    var(--paper);
+}
+
+.outro-grid {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+/* LOL Mythic Item Tooltip Card */
+.mythic-item-card {
+  width: min(24rem, 90vw);
+  margin: 0 auto;
+  padding: 1.55rem 1.45rem;
+  background: linear-gradient(155deg, #0e1d33 0%, #07101d 100%);
+  color: #f0e6d2;
+  border: 2px solid var(--gold);
+  box-shadow: 10px 10px 0 var(--gold-wash), 0 22px 46px rgba(0, 0, 0, 0.32);
+  position: relative;
+  transform: skew(-2.5deg);
+}
+
+.mythic-item-card::before,
+.mythic-item-card::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--gold-bright);
+  transform: rotate(45deg);
+  background: var(--accent);
+}
+
+.mythic-item-card::before { top: -6px; left: -6px; }
+.mythic-item-card::after { bottom: -6px; right: -6px; }
+
+.mythic-card-inner {
+  transform: skew(2.5deg);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.mythic-head {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(200, 170, 110, 0.28);
+}
+
+.mythic-icon-box {
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0.45rem;
+  background: radial-gradient(circle at 50% 45%, rgba(10, 200, 185, 0.22), rgba(7, 16, 29, 0.95));
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 0 14px rgba(10, 200, 185, 0.2), 0 0 18px rgba(200, 170, 110, 0.2);
+  color: #f3d78e;
+  display: grid;
+  place-items: center;
+  transition: transform var(--beat);
+}
+
+.mythic-icon-box svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mythic-title-col {
+  min-width: 0;
+}
+
+.mythic-tier {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #0ac8b9;
+  text-transform: uppercase;
+}
+
+.mythic-name {
+  font-family: var(--display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: #f5dea2;
+  margin-top: 0.12rem;
+}
+
+.mythic-meta-row {
+  margin-top: 0.35rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.mythic-stack {
+  color: #9fb0c7;
+}
+
+.mythic-gold {
+  color: #f0c66c;
+  font-weight: 700;
+  padding: 0.08rem 0.42rem;
+  border: 1px solid rgba(240, 198, 108, 0.45);
+  background: rgba(240, 198, 108, 0.12);
+}
+
+/* Stat Progress Bars */
+.mythic-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+}
+
+.stat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.stat-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: #b7c4d6;
+}
+
+.stat-label-row strong {
+  color: #f5dea2;
+}
+
+.stat-track {
+  height: 0.48rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(200, 170, 110, 0.24);
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  transition: width var(--beat);
+}
+
+.stat-fill.is-atk {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.stat-fill.is-ap {
+  background: linear-gradient(90deg, #0284c7, #0ac8b9);
+}
+
+.stat-fill.is-def {
+  background: linear-gradient(90deg, #059669, #34d399);
+}
+
+/* Unique Passive Description */
+.mythic-passive {
+  padding: 0.78rem 0.88rem;
+  background: rgba(10, 200, 185, 0.07);
+  border-left: 3px solid var(--gold);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #d6deea;
+}
+
+/* Armory Right Column: ARTICLES & PROJECT Stacked Groups */
+.armory-right-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.armory-group {
+  margin-top: 0.75rem;
+}
+
+.armory-group.is-projects {
+  margin-top: 1.4rem;
+}
+
+.armory-group-title {
+  font-size: clamp(2rem, 4.1vw, 3.1rem);
+  margin-bottom: 0.65rem;
+}
+
+.project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.project-item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-link {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  gap: 0.85rem;
+  align-items: start;
+  padding: 0.82rem 0.85rem;
+  border-left: 3px solid transparent;
+  transition: background-color var(--snap), padding-left var(--snap), border-color var(--snap);
+}
+
+.project-link:hover,
+.project-link.is-active {
+  background: var(--gold-wash);
+  border-left-color: var(--gold);
+  padding-left: 1.25rem;
+}
+
+.project-idx {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.1;
+  transform: skew(-10deg);
+}
+
+.project-name {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-desc {
+  margin: 0.35rem 0 0.55rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-tag {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  padding: 0.12rem 0.48rem;
+  border: 1px solid var(--rule-strong);
+  color: var(--muted);
+}
+
+.project-badge {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
+  padding: 0.15rem 0.48rem;
+  white-space: nowrap;
+}
+
+.outro-footer-bar {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.recall-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: skew(-10deg);
+  transition: background-color var(--snap), color var(--snap), box-shadow var(--snap);
+}
+
+.recall-btn > span {
+  transform: skew(10deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.recall-btn:hover {
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints for Homepage
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .intro-grid,
+  .verse-grid,
+  .outro-grid {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .outro-grid .mythic-item-card {
+    order: 2;
+  }
+
+  .chorus-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .chorus-splash-frame {
+    max-width: 28rem;
+  }
+
+  .champ-deck {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .chapter-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .champ-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .champ-card-btn {
+    height: 7.4rem;
+  }
+  .paging-toggle {
+    display: none;
+  }
+}

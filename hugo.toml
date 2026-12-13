@@ -1,14 +1,30 @@
 baseURL = 'https://s0lowalker.github.io/'
 languageCode = 'zh-cn'
 title = 'Solowalker'
-theme = 'hugo-book'
+hasCJKLanguage = true
+enableRobotsTXT = true
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+    tabWidth = 2
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
 
 [params]
-  BookTheme = 'auto'
-  BookLogo = '/images/logo/solowalker.png'
-  BookSection = 'docs'
-
-# 导航链接
-[[params.navLinks]]
-  name = "GitHub"
-  url = "https://github.com/s0lowalker"
+  author = "Solowalker"
+  avatar = "/images/logo/solowalker.png"
+  description = "Solowalker 的安全研究与技术笔记 · 召唤师峡谷风格博客"
+  github = "https://github.com/s0lowalker"
+  email = "3220285106@qq.com"
+  docsSection = "docs"

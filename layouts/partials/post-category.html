@@ -1,0 +1,18 @@
+{{- $cat := "综合笔记" -}}
+{{- if .File -}}
+  {{- $dir := replace .File.Dir "\\" "/" -}}
+  {{- $trimmed := strings.TrimPrefix "docs/" $dir -}}
+  {{- $trimmed = strings.TrimSuffix "/" $trimmed -}}
+  {{- if ne $trimmed "" -}}
+    {{- $parts := split $trimmed "/" -}}
+    {{- $cat = index $parts 0 -}}
+  {{- else if .Params.categories -}}
+    {{- $first := index .Params.categories 0 -}}
+    {{- if eq (lower $first) "web安全" -}}
+      {{- $cat = "Web安全" -}}
+    {{- else -}}
+      {{- $cat = $first -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $cat -}}

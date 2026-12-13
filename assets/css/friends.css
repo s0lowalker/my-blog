@@ -1,0 +1,391 @@
+/* ==========================================================================
+   FRIENDS PAGE — Pure LOL Hextech Hexgate Portal & Summoner Wheel
+   ========================================================================== */
+
+.friends-page {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(1.8rem, 4.5svh, 3.2rem) var(--gutter) 4.5rem;
+}
+
+.friends-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.6rem, 4svh, 2.8rem);
+}
+
+.friends-title {
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.friends-title-crystal {
+  display: inline-block;
+  width: 0.48em;
+  height: 0.48em;
+  background: linear-gradient(135deg, #0ac8b9, var(--gold-bright));
+  border: 2px solid var(--gold);
+  transform: rotate(45deg);
+  box-shadow: 0 0 14px var(--hex-glow);
+  margin-left: 0.22em;
+}
+
+/* Hextech Gate Index Controls (⟨ PREV  01 / 07  NEXT ⟩) */
+.portal-transport {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+}
+
+.transport-btn {
+  padding: 0.36rem 0.78rem;
+  background: var(--paper-elevated);
+  border: 1.5px solid var(--gold);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transform: skew(-10deg);
+  transition: background-color var(--snap), color var(--snap), box-shadow var(--snap);
+}
+
+.transport-btn > span {
+  display: inline-block;
+  transform: skew(10deg);
+}
+
+.transport-btn:hover {
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+.transport-counter {
+  min-width: 4.6rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+/* Main Hexgate Portal + Curved Friend Wheel Grid */
+.portal-stage {
+  display: grid;
+  grid-template-columns: minmax(17rem, 27rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: 1.2rem 0 2.4rem;
+}
+
+/* Pure Hextech Hexgate Portal Compass */
+.portal-disc-wrap {
+  position: relative;
+  width: min(25rem, 84vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.portal-halftone {
+  position: absolute;
+  inset: -6%;
+  color: var(--gold);
+  opacity: 0.2;
+  mask-image: radial-gradient(circle at 75% 25%, #000 12%, transparent 66%);
+  -webkit-mask-image: radial-gradient(circle at 75% 25%, #000 12%, transparent 66%);
+  pointer-events: none;
+}
+
+.portal-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hexgate-outer-ring {
+  transform-origin: 200px 200px;
+  animation: hexgate-orbit 36s linear infinite;
+}
+
+.hexgate-hex-ring {
+  transform-origin: 200px 200px;
+  animation: hexgate-orbit 24s linear infinite reverse;
+}
+
+.hexgate-pointer {
+  transform-origin: 200px 200px;
+  transition: transform 540ms cubic-bezier(.19, 1, .22, 1);
+}
+
+@keyframes hexgate-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.portal-center-avatar {
+  position: absolute;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--gold);
+  background: #081324;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--paper) 84%, transparent), 0 0 30px rgba(10, 200, 185, 0.35);
+  display: grid;
+  place-items: center;
+  transition: transform var(--snap), box-shadow var(--snap);
+}
+
+.portal-center-avatar.is-warping {
+  transform: scale(0.92);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--paper) 84%, transparent), 0 0 42px rgba(10, 200, 185, 0.65);
+}
+
+.portal-center-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portal-center-avatar [hidden] {
+  display: none !important;
+}
+
+.portal-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--badge-fg);
+}
+
+/* Right Side: Curved 5-Slot Interactive Friend Wheel */
+.portal-wheel-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.portal-wheel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  cursor: grab;
+  user-select: none;
+  padding: 0.5rem 0;
+}
+
+.portal-wheel.is-dragging {
+  cursor: grabbing;
+}
+
+.wheel-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.72rem 1.15rem;
+  border: 1.5px solid var(--rule);
+  background: var(--paper-elevated);
+  color: var(--ink);
+  transform: skew(-10deg) translateX(var(--arc-x, 0px));
+  opacity: var(--slot-opacity, 0.72);
+  transition: transform var(--beat), opacity var(--snap), background-color var(--snap), border-color var(--snap), box-shadow var(--snap);
+}
+
+.wheel-slot > * {
+  transform: skew(10deg);
+}
+
+.wheel-slot-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.wheel-slot-num {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.wheel-slot-name {
+  font-family: var(--display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wheel-slot-host {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.wheel-slot:hover {
+  opacity: 1;
+  border-color: var(--gold);
+}
+
+.wheel-slot.is-active {
+  opacity: 1;
+  background: var(--badge-bg);
+  color: #f8f5ec;
+  border-color: var(--gold-bright);
+  box-shadow: 6px 6px 0 var(--gold), 9px 9px 0 var(--accent);
+  padding: 0.95rem 1.35rem;
+}
+
+.wheel-slot.is-active .wheel-slot-num {
+  color: var(--badge-fg);
+}
+
+.wheel-slot.is-active .wheel-slot-host {
+  color: #0ac8b9;
+}
+
+/* Hextech Linked Diamond Sigil (replaces music equalizer bars) */
+.wheel-hex-sigil {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #0ac8b9;
+  flex-shrink: 0;
+}
+
+.wheel-hex-sigil[hidden] {
+  display: none;
+}
+
+.sigil-diamond {
+  display: inline-block;
+  width: 0.56rem;
+  height: 0.56rem;
+  background: #0ac8b9;
+  border: 1px solid var(--gold-bright);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(10, 200, 185, 0.85);
+  animation: hex-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hex-pulse {
+  0%, 100% { transform: rotate(45deg) scale(0.92); opacity: 0.82; }
+  50% { transform: rotate(45deg) scale(1.18); opacity: 1; }
+}
+
+/* Active Friend Motto + Visit CTA */
+.portal-detail {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-left: 3.5px solid var(--gold);
+  background: var(--paper-elevated);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.portal-motto {
+  font-family: var(--mono);
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.portal-motto::before {
+  content: '// ';
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.portal-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 1rem;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  border: 1.5px solid var(--gold);
+  font-family: var(--display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: skew(-10deg);
+  transition: box-shadow var(--snap), transform var(--snap);
+}
+
+.portal-visit-btn > span {
+  transform: skew(10deg);
+}
+
+.portal-visit-btn:hover {
+  transform: skew(-10deg) translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+/* Exchange Link Info */
+.friends-exchange {
+  margin-top: 2.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.friends-exchange blockquote {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--gold);
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.friends-hint {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .portal-stage {
+    grid-template-columns: 1fr;
+  }
+  .wheel-slot {
+    transform: skew(-8deg);
+  }
+  .wheel-slot > * {
+    transform: skew(8deg);
+  }
+}
