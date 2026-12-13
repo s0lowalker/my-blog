@@ -1,34 +1,40 @@
 - name: "moyue"
   url: "https://qmoyue.github.io/"
   avatar: "https://qmoyue.github.io/images/avatar.jpg"
-  desc: "web安全大手子"
+  desc: "二次元爱好者"
 
 - name: "Snowcat"
   url: "https://sadsnowcat.com/"
   avatar: "https://sadsnowcat.com/images/head.jpg"
-  desc: "pwn大手子"
+  desc: "雪豹与雪猫"
 
 - name: "小悦"
   url: "https://hey-chloe.github.io"
-  #avatar: ""
-  desc: "web学姐"
-
-- name: "Yuoooka"
-  url: "https://yuoooka.cn/"
-  avatar: "https://yuoooka.cn/api/picture?id=b_457bd718905b17ac0d06059d9a11c590.jpg"
-  desc: "逆向与开发"
+  avatar: "https://hey-chloe.github.io/images/portrait.webp"
+  desc: "悦与爱"
 
 - name: "Nick"
   url: "https://www.nickchen.top/"
-  avatar: "https://www.nickchen.top/_astro/avatar.CHzblvB9_Z1zfM1w.webp"
-  desc: "前端安全专家"
+  avatar: "https://www.nickchen.top/_astro/avatar.CHzblvB9_2hr7bI.avif"
+  desc: "尼克与Nick"
 
-- name: "Gu007"
+- name: "Maple"
   url: "https://gu-007.github.io/"
   avatar: "https://gu-007.github.io/img/avatar.svg"
-  desc: "web安全学习者"
+  desc: "Learner"
 
 - name: "wuye"
   url: "https://www.mgoyy.cn/"
   avatar: "https://www.mgoyy.cn/images/b0c1d74766dd8bce0ad860be15c46993a.jpg"
   desc: "wuye魔法师"
+
+- name: "Changee"
+  url: "https://changee25.github.io/"
+  avatar: "https://changee25.github.io/img/avatar.jpg"
+  desc: "Amour"
+
+- name: "Circle-Q"
+  url: "https://circle-q.github.io/"
+  avatar: "https://circle-q.github.io/img/04.png"
+  desc: "圈圈"
+
